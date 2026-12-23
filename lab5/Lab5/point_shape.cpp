@@ -1,5 +1,12 @@
 ﻿#include "point_shape.h"
 
+void PointShape::Input(long x1, long y1, long x2, long y2)
+{
+    UNREFERENCED_PARAMETER(x1);
+    UNREFERENCED_PARAMETER(y1);
+    Set(x2, y2, x2, y2);
+}
+
 void PointShape::Show(HDC hdc, bool trace)
 {
     if (trace)

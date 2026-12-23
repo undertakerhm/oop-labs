@@ -6,7 +6,7 @@ static const int MANAGER_HEIGHT = 140;
 
 ObjectManager::ObjectManager()
     : object2(OBJECT2_CLASS, L"Object2.exe"), object3(OBJECT3_CLASS, L"Object3.exe"),
-      hWndObject3(NULL), state(IDLE), status(L"Оберіть у меню Робота - Виконати.")
+    hWndObject3(NULL), state(IDLE), status(L"Оберіть у меню Робота - Виконати.")
 {
 }
 
@@ -49,8 +49,9 @@ void ObjectManager::ArrangeWindows(HWND hWnd, HWND hWnd2, HWND hWnd3)
     const int height = area.bottom - top;
     const UINT flags = SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS;
 
-    for (HWND hWndItem : { hWnd, hWnd2, hWnd3 })
-        ShowWindowAsync(hWndItem, SW_SHOWNOACTIVATE);
+    ShowWindowAsync(hWnd, SW_SHOWNOACTIVATE);
+    ShowWindowAsync(hWnd2, SW_SHOWNOACTIVATE);
+    ShowWindowAsync(hWnd3, SW_SHOWNOACTIVATE);
     SetWindowPos(hWnd2, HWND_TOP, area.left, top, half, height, flags);
     SetWindowPos(hWnd3, HWND_TOP, area.left + half, top, half, height, flags);
     SetWindowPos(hWnd, HWND_TOP, area.left, area.top, 2 * half, MANAGER_HEIGHT, 0);
